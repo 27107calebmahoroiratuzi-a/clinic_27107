@@ -145,4 +145,11 @@ public class DoctorService {
         return specializations;
     }
 
+    public List<Doctor> getDoctorsBySpecializationName(String name) {
+        return doctorRepo.findBySpecializationName(name);
+    }
+
+    public List<Doctor> getDoctorsWithoutOffice() {
+        return doctorRepo.findDoctorsWithoutOffice();
+    }
 }

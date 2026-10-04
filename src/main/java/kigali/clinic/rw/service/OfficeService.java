@@ -5,9 +5,12 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Limit;
 import org.springframework.stereotype.Service;
 
 import kigali.clinic.rw.domain.Office;
+import kigali.clinic.rw.dto.BusiestOfficeDto;
+import kigali.clinic.rw.repository.AppointmentRepository;
 import kigali.clinic.rw.repository.OfficeRepository;
 
 @Service 
@@ -15,6 +18,9 @@ public class OfficeService {
 
     @Autowired 
     private OfficeRepository officeRepo;
+
+    @Autowired
+    private AppointmentRepository appointmentRepo;
 
     public String saveOffice(Office office) {
         if (officeRepo.existsByOfficeNumber(office.getOfficeNumber())) {
@@ -83,5 +89,10 @@ public class OfficeService {
         } else {
             return "we don't have office with id " + id;
         }
+    }
+
+    // Empty Optional means there are no appointments yet.
+    public Optional<BusiestOfficeDto> getBusiestOffice() {
+        return appointmentRepo.findBusiestOffices(Limit.of(1)).stream().findFirst();
     }
 }

@@ -134,4 +134,8 @@ public class SpecializationService {
         }
         return doctors;
     }
+
+    public List<Specialization> getUnusedSpecializations() {
+        return specializationRepo.findUnusedSpecializations();
+    }
 }

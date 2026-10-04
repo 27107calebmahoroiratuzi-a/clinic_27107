@@ -18,10 +18,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import kigali.clinic.rw.domain.Office;
+import kigali.clinic.rw.dto.BusiestOfficeDto;
 import kigali.clinic.rw.service.OfficeService;
 
 @RestController 
-@RequestMapping (value = "/api/office")
+@RequestMapping (value = {"/api/office", "/api/offices"})
 public class OfficeController {
   
     @Autowired 
@@ -84,5 +85,14 @@ public class OfficeController {
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
         }
         return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/busiest", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getBusiestOffice() {
+        Optional<BusiestOfficeDto> office = officeService.getBusiestOffice();
+        if (office.isPresent()) {
+            return new ResponseEntity<>(office.get(), HttpStatus.OK);
+        }
+        return new ResponseEntity<>("No appointments yet", HttpStatus.OK);
     }
 }
