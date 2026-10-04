@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import kigali.clinic.rw.domain.Doctor;
@@ -22,7 +23,7 @@ import kigali.clinic.rw.domain.Specialization;
 import kigali.clinic.rw.service.DoctorService;
 
 @RestController
-@RequestMapping(value = "/api/doctor")
+@RequestMapping(value = {"/api/doctor", "/api/doctors"})
 public class DoctorController {
 
     @Autowired
@@ -106,5 +107,15 @@ public class DoctorController {
             return new ResponseEntity<>(specializations.get(), HttpStatus.OK);
         }
         return new ResponseEntity<>("Doctor not found with id " + doctorId, HttpStatus.NOT_FOUND);
+    }
+
+    @GetMapping(value = "/by-specialization", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Doctor>> getDoctorsBySpecialization(@RequestParam String name) {
+        return new ResponseEntity<>(doctorService.getDoctorsBySpecializationName(name), HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/without-office", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Doctor>> getDoctorsWithoutOffice() {
+        return new ResponseEntity<>(doctorService.getDoctorsWithoutOffice(), HttpStatus.OK);
     }
 }

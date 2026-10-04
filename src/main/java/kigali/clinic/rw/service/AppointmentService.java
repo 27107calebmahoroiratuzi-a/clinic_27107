@@ -1,5 +1,7 @@
 package kigali.clinic.rw.service;
 
+import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -9,6 +11,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import kigali.clinic.rw.domain.Appointment;
 import kigali.clinic.rw.domain.AppointmentStatus;
@@ -22,6 +25,8 @@ import kigali.clinic.rw.repository.PatientRepository;
 
 @Service
 public class AppointmentService {
+
+    public static final String DOCTOR_ALREADY_BOOKED = "Doctor is already booked on that date";
 
     @Autowired
     private AppointmentRepository appointmentRepo;
@@ -54,6 +59,11 @@ public class AppointmentService {
             return "Error: Doctor not found with id " + appointment.getDoctor().getId();
         }
         appointment.setDoctor(doctorOpt.get());
+
+        if (appointmentRepo.existsByDoctorIdAndAppointmentDateAndStatusNot(
+                doctorOpt.get().getId(), appointment.getAppointmentDate(), AppointmentStatus.CANCELLED)) {
+            return DOCTOR_ALREADY_BOOKED;
+        }
 
         // Check for existing duplicate appointment
         if (appointmentRepo.existsByPatientIdAndDoctorIdAndAppointmentDate(
@@ -169,5 +179,24 @@ public class AppointmentService {
     public Page<Appointment> getDoctorAppointmentsPage(UUID doctorId, int pageNumber, int pageSize) {
         PageRequest pageRequest = PageRequest.of(pageNumber - 1, pageSize, Sort.by("appointmentDate").ascending());
         return appointmentRepo.findByDoctorId(doctorId, pageRequest);
+    }
+
+    public List<Appointment> getAppointmentsByStatus(AppointmentStatus status) {
+        return appointmentRepo.findByStatusOrderByAppointmentDateAsc(status);
+    }
+
+    public List<Appointment> getAppointmentsBetween(LocalDate start, LocalDate end) {
+        return appointmentRepo.findByAppointmentDateBetweenOrderByAppointmentDateAsc(Date.valueOf(start), Date.valueOf(end));
+    }
+
+    public List<Object[]> countAppointmentsByStatus() {
+        return appointmentRepo.countByStatus();
+    }
+
+    @Transactional
+    public String cancelDoctorDay(UUID doctorId, LocalDate date) {
+        int cancelled = appointmentRepo.cancelDoctorDay(doctorId, Date.valueOf(date),
+                AppointmentStatus.CANCELLED, AppointmentStatus.COMPLETED);
+        return cancelled + (cancelled == 1 ? " appointment" : " appointments") + " cancelled";
     }
 }

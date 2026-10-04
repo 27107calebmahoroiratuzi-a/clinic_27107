@@ -4,9 +4,11 @@ import java.sql.Date;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.Limit;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -15,6 +17,7 @@ import kigali.clinic.rw.domain.Appointment;
 import kigali.clinic.rw.domain.AppointmentStatus;
 import kigali.clinic.rw.domain.Doctor;
 import kigali.clinic.rw.domain.Patient;
+import kigali.clinic.rw.dto.BusiestOfficeDto;
 import kigali.clinic.rw.dto.DoctorAppointmentCountDto;
 import kigali.clinic.rw.dto.OverdueAppointmentDto;
 
@@ -85,4 +88,45 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
 
     // 5. Pagination: Spring Data adds LIMIT/OFFSET and a separate COUNT query from the Pageable.
     Page<Appointment> findByDoctorId(UUID doctorId, Pageable pageable);
+
+    // A2
+    List<Appointment> findByStatusOrderByAppointmentDateAsc(AppointmentStatus status);
+
+    // A3: Between is inclusive on both ends.
+    List<Appointment> findByAppointmentDateBetweenOrderByAppointmentDateAsc(Date start, Date end);
+
+    // A4: called with CANCELLED, so cancelled appointments don't block the date.
+    boolean existsByDoctorIdAndAppointmentDateAndStatusNot(UUID doctorId, Date appointmentDate, AppointmentStatus status);
+
+    // C1
+    @Query("""
+            SELECT a.status, COUNT(a)
+            FROM Appointment a
+            GROUP BY a.status
+            """)
+    List<Object[]> countByStatus();
+
+    // C3: Appointment -> Doctor -> Office; the caller passes Limit.of(1) for the top row.
+    @Query("""
+            SELECT new kigali.clinic.rw.dto.BusiestOfficeDto(o.name, o.officeNumber, COUNT(a))
+            FROM Appointment a
+            JOIN a.doctor d
+            JOIN d.office o
+            GROUP BY o.id, o.name, o.officeNumber
+            ORDER BY COUNT(a) DESC
+            """)
+    List<BusiestOfficeDto> findBusiestOffices(Limit limit);
+
+    // C4: one UPDATE statement. Already COMPLETED or CANCELLED appointments are left out,
+    // so the returned count is the number that actually changed.
+    @Modifying(clearAutomatically = true)
+    @Query("""
+            UPDATE Appointment a
+            SET a.status = :cancelled
+            WHERE a.doctor.id = :doctorId
+              AND a.appointmentDate = :date
+              AND a.status NOT IN (:cancelled, :completed)
+            """)
+    int cancelDoctorDay(@Param("doctorId") UUID doctorId, @Param("date") Date date,
+            @Param("cancelled") AppointmentStatus cancelled, @Param("completed") AppointmentStatus completed);
 }

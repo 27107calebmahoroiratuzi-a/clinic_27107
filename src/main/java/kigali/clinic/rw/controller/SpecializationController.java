@@ -22,7 +22,7 @@ import kigali.clinic.rw.domain.Specialization;
 import kigali.clinic.rw.service.SpecializationService;
 
 @RestController
-@RequestMapping(value = "/api/specialization")
+@RequestMapping(value = {"/api/specialization", "/api/specializations"})
 public class SpecializationController {
 
     @Autowired
@@ -84,5 +84,10 @@ public class SpecializationController {
             return new ResponseEntity<>(doctors.get(), HttpStatus.OK);
         }
         return new ResponseEntity<>("Specialization not found with id " + id, HttpStatus.NOT_FOUND);
+    }
+
+    @GetMapping(value = "/unused", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Specialization>> getUnusedSpecializations() {
+        return new ResponseEntity<>(specializationService.getUnusedSpecializations(), HttpStatus.OK);
     }
 }

@@ -5,6 +5,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import kigali.clinic.rw.domain.Doctor;
@@ -16,4 +18,22 @@ public interface DoctorRepository extends JpaRepository<Doctor, UUID> {
     List<Doctor> findByLastName(String lastName);
     Optional<Doctor> findByOffice(Office office);
     boolean existsByOffice(Office office);
+
+    // B1
+    @Query("""
+            SELECT d
+            FROM Doctor d
+            JOIN d.specializations s
+            WHERE LOWER(s.name) = LOWER(:name)
+            """)
+    List<Doctor> findBySpecializationName(@Param("name") String name);
+
+    // B2
+    @Query("""
+            SELECT d
+            FROM Doctor d
+            WHERE d.office IS NULL
+            ORDER BY d.lastName
+            """)
+    List<Doctor> findDoctorsWithoutOffice();
 }

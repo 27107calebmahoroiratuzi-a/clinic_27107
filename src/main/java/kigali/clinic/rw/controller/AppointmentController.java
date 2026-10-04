@@ -1,5 +1,7 @@
 package kigali.clinic.rw.controller;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -10,19 +12,22 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import kigali.clinic.rw.domain.Appointment;
+import kigali.clinic.rw.domain.AppointmentStatus;
 import kigali.clinic.rw.service.AppointmentService;
 
 
 @RestController
-@RequestMapping(value = "/api/appointment")
+@RequestMapping(value = {"/api/appointment", "/api/appointments"})
 public class AppointmentController {
 
     @Autowired
@@ -33,6 +38,9 @@ public class AppointmentController {
     )
     public ResponseEntity<?> saveAppointment(@RequestBody Appointment appointment) {
         String returnedMessage = appointmentService.saveAppointment(appointment);
+        if (returnedMessage.equals(AppointmentService.DOCTOR_ALREADY_BOOKED)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
+        }
         if (returnedMessage.startsWith("Error:")) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
         }
@@ -96,5 +104,39 @@ public class AppointmentController {
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
         }
         return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/by-status", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Appointment>> getAppointmentsByStatus(@RequestParam AppointmentStatus status) {
+        return new ResponseEntity<>(appointmentService.getAppointmentsByStatus(status), HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/between", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getAppointmentsBetween(@RequestParam String start, @RequestParam String end) {
+        LocalDate startDate;
+        LocalDate endDate;
+        try {
+            startDate = LocalDate.parse(start);
+            endDate = LocalDate.parse(end);
+        } catch (DateTimeParseException e) {
+            return new ResponseEntity<>("Error: dates must be in the format yyyy-MM-dd", HttpStatus.BAD_REQUEST);
+        }
+        return new ResponseEntity<>(appointmentService.getAppointmentsBetween(startDate, endDate), HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/stats/by-status", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Object[]>> countAppointmentsByStatus() {
+        return new ResponseEntity<>(appointmentService.countAppointmentsByStatus(), HttpStatus.OK);
+    }
+
+    @PatchMapping(value = "/cancel-day", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> cancelDoctorDay(@RequestParam UUID doctorId, @RequestParam String date) {
+        LocalDate day;
+        try {
+            day = LocalDate.parse(date);
+        } catch (DateTimeParseException e) {
+            return new ResponseEntity<>("Error: date must be in the format yyyy-MM-dd", HttpStatus.BAD_REQUEST);
+        }
+        return new ResponseEntity<>(appointmentService.cancelDoctorDay(doctorId, day), HttpStatus.OK);
     }
 }
