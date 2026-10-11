@@ -95,4 +95,10 @@ public class OfficeController {
         }
         return new ResponseEntity<>("No appointments yet", HttpStatus.OK);
     }
+
+    @GetMapping(value = "/free", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Office>> getFreeOffices() {
+        return new ResponseEntity<>(officeService.getFreeOffices(), HttpStatus.OK);
+    }
+
 }

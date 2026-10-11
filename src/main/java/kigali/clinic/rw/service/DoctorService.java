@@ -10,14 +10,17 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import kigali.clinic.rw.domain.Doctor;
+import kigali.clinic.rw.domain.Office;
 import kigali.clinic.rw.domain.Specialization;
 import kigali.clinic.rw.repository.DoctorRepository;
 import kigali.clinic.rw.repository.SpecializationRepository;
+import kigali.clinic.rw.repository.OfficeRepository ;
 
 @Service
 public class DoctorService {
 
-    
+    @Autowired 
+    private OfficeRepository officeRepo;
     @Autowired
     private DoctorRepository doctorRepo;
     @Autowired
@@ -85,39 +88,45 @@ public class DoctorService {
         }
     }
 
-    @Transactional
+        @Transactional
     public String addSpecialization(UUID doctorId, UUID specializationId) {
         Optional<Doctor> doctor = doctorRepo.findById(doctorId);
         if (doctor.isEmpty()) {
-            return "We don't have doctor with id " + doctorId;
+            return "The doctor with that id does not exist";
         }
         Optional<Specialization> specialization = specializationRepo.findById(specializationId);
         if (specialization.isEmpty()) {
-            return "We don't have specialization with id " + specializationId;
+            return "That specialization does not exist";
         }
         List<Specialization> specializations = doctor.get().getSpecializations();
-        if (specializations.stream().anyMatch(existing -> existing.getId().equals(specializationId))) {
-            return "Error: Doctor already has specialization " + specialization.get().getName();
+        if (specializations.contains(specialization.get())) {
+            return "The doctor already has that specialization";
         }
         specializations.add(specialization.get());
         doctorRepo.save(doctor.get());
-        return "Specialization " + specialization.get().getName() + " added to doctor with id " + doctorId;
+        return "Specialization added to the doctor";
     }
 
-    @Transactional
+
+        @Transactional
     public String removeSpecialization(UUID doctorId, UUID specializationId) {
         Optional<Doctor> doctor = doctorRepo.findById(doctorId);
         if (doctor.isEmpty()) {
-            return "We don't have doctor with id " + doctorId;
+            return "The doctor with that id does not exist";
         }
-        boolean removed = doctor.get().getSpecializations()
-                .removeIf(existing -> existing.getId().equals(specializationId));
-        if (!removed) {
-            return "We don't have specialization with id " + specializationId + " on doctor with id " + doctorId;
+        Optional<Specialization> specialization = specializationRepo.findById(specializationId);
+        if (specialization.isEmpty()) {
+            return "That specialization does not exist";
         }
+        List<Specialization> specializations = doctor.get().getSpecializations();
+        if (!specializations.contains(specialization.get())) {
+            return "The doctor does not have that specialization";
+        }
+        specializations.remove(specialization.get());
         doctorRepo.save(doctor.get());
-        return "Specialization with id " + specializationId + " removed from doctor with id " + doctorId;
+        return "Specialization removed from the doctor";
     }
+
 
     @Transactional(readOnly = true)
     public Optional<List<Specialization>> getSpecializations(UUID doctorId) {
@@ -152,4 +161,23 @@ public class DoctorService {
     public List<Doctor> getDoctorsWithoutOffice() {
         return doctorRepo.findDoctorsWithoutOffice();
     }
+
+    @Transactional
+    public String changeOffice(UUID doctorId, int officeNumber) {
+        Optional<Doctor> doctor = doctorRepo.findById(doctorId);
+        if (doctor.isEmpty()) {
+            return "The doctor with that id does not exist";
+        }
+        Optional<Office> office = officeRepo.findByOfficeNumber(officeNumber);
+        if (office.isEmpty()) {
+            return "The office with that office number does not exist";
+        }
+        if (doctorRepo.existsByOfficeAndIdNot(office.get(), doctorId)) {
+            return "That office is taken by other doctor";
+        }
+        doctor.get().setOffice(office.get());
+        doctorRepo.save(doctor.get());
+        return "Office changed successfully";
+    }
+
 }

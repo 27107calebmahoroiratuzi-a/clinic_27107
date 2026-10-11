@@ -95,4 +95,9 @@ public class OfficeService {
     public Optional<BusiestOfficeDto> getBusiestOffice() {
         return appointmentRepo.findBusiestOffices(Limit.of(1)).stream().findFirst();
     }
+
+    public List<Office> getFreeOffices() {
+        return officeRepo.findFreeOffices();
+    }
+
 }
