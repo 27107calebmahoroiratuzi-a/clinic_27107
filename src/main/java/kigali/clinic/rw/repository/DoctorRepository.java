@@ -18,7 +18,8 @@ public interface DoctorRepository extends JpaRepository<Doctor, UUID> {
     List<Doctor> findByLastName(String lastName);
     Optional<Doctor> findByOffice(Office office);
     boolean existsByOffice(Office office);
-
+    boolean existsByOfficeAndIdNot(Office office, UUID id);
+    
     // B1
     @Query("""
             SELECT d

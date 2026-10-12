@@ -27,10 +27,13 @@ public interface OfficeRepository  extends JpaRepository<Office,UUID>{
 
     boolean existsByName(String name);
 
-    // @Query ("""
-    //         SELECT FROM Office O WHERE O.doctor.name : = name
-    //         """)
-    // List<Office> findByDoctorName(@Param("name") String name);
-
+        // A3
+    @Query("""
+            SELECT o
+            FROM Office o
+            WHERE NOT EXISTS (SELECT d FROM Doctor d WHERE d.office = o)
+            ORDER BY o.officeNumber
+            """)
+    List<Office> findFreeOffices();
 
 }
