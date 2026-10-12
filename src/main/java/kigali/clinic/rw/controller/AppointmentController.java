@@ -107,6 +107,10 @@ public class AppointmentController {
         if (returnedMessage.startsWith("We don't have appointment")) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
         }
+        if (returnedMessage.equals(AppointmentService.HAS_PRESCRIPTIONS)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
+        }
+
         return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
     }
 

@@ -22,6 +22,7 @@ import kigali.clinic.rw.dto.OverdueAppointmentDto;
 import kigali.clinic.rw.repository.AppointmentRepository;
 import kigali.clinic.rw.repository.DoctorRepository;
 import kigali.clinic.rw.repository.PatientRepository;
+import kigali.clinic.rw.repository.PrescriptionRepository;
 
 @Service
 public class AppointmentService {
@@ -31,6 +32,7 @@ public class AppointmentService {
     public static final String APPOINTMENT_NOT_FOUND = "The appointment with that id does not exist";
     public static final String STATUS_UPDATED = "Appointment status updated successfully";
     public static final String RESCHEDULED = "Appointment rescheduled successfully";
+    public static final String HAS_PRESCRIPTIONS = "That appointment has prescriptions, delete them first";
 
     @Autowired
     private AppointmentRepository appointmentRepo;
@@ -40,6 +42,10 @@ public class AppointmentService {
 
     @Autowired
     private PatientRepository patientRepo;
+
+    @Autowired
+    private PrescriptionRepository prescriptionRepo;
+
 
     public String saveAppointment(Appointment appointment) {
         if (appointment.getAppointmentDate() == null) {
@@ -160,6 +166,9 @@ public class AppointmentService {
         Optional<Appointment> existingAppointment = appointmentRepo.findById(id);
 
         if (existingAppointment.isPresent()) {
+                        if (prescriptionRepo.existsByAppointmentId(id)) {
+                return HAS_PRESCRIPTIONS;
+            }
             appointmentRepo.deleteById(id);
             return "Appointment with id " + id + " is deleted successfully";
         } else {
