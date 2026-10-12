@@ -1,5 +1,6 @@
 package kigali.clinic.rw.service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -9,12 +10,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import kigali.clinic.rw.domain.Appointment;
+import kigali.clinic.rw.domain.AppointmentStatus;
 import kigali.clinic.rw.domain.Doctor;
 import kigali.clinic.rw.domain.Office;
 import kigali.clinic.rw.domain.Specialization;
+import kigali.clinic.rw.repository.AppointmentRepository;
 import kigali.clinic.rw.repository.DoctorRepository;
 import kigali.clinic.rw.repository.SpecializationRepository;
 import kigali.clinic.rw.repository.OfficeRepository ;
+import java.sql.Date;
+import java.time.LocalDate;
+import kigali.clinic.rw.domain.Appointment;
+import kigali.clinic.rw.domain.AppointmentStatus;
+import kigali.clinic.rw.repository.AppointmentRepository;
+
 
 @Service
 public class DoctorService {
@@ -23,6 +33,9 @@ public class DoctorService {
     private OfficeRepository officeRepo;
     @Autowired
     private DoctorRepository doctorRepo;
+        @Autowired
+    private AppointmentRepository appointmentRepo;
+
     @Autowired
     private SpecializationRepository specializationRepo;
 
@@ -179,5 +192,15 @@ public class DoctorService {
         doctorRepo.save(doctor.get());
         return "Office changed successfully";
     }
+
+    // D1: null means the doctor does not exist.
+    public List<Appointment> getAgenda(UUID doctorId, LocalDate date) {
+        if (!doctorRepo.existsById(doctorId)) {
+            return null;
+        }
+        return appointmentRepo.findByDoctorIdAndAppointmentDateAndStatusNot(
+                doctorId, Date.valueOf(date), AppointmentStatus.CANCELLED);
+    }
+
 
 }

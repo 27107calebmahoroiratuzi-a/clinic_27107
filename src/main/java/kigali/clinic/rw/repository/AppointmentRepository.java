@@ -129,4 +129,12 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
             """)
     int cancelDoctorDay(@Param("doctorId") UUID doctorId, @Param("date") Date date,
             @Param("cancelled") AppointmentStatus cancelled, @Param("completed") AppointmentStatus completed);
+
+    // D1:
+    List<Appointment> findByDoctorIdAndAppointmentDateAndStatusNot(UUID doctorId, Date appointmentDate, AppointmentStatus status);
+
+    // D2: 
+    List<Appointment> findByPatientIdAndAppointmentDateGreaterThanEqualAndStatusInOrderByAppointmentDateAsc(
+            UUID patientId, Date date, List<AppointmentStatus> statuses);
+
 }
