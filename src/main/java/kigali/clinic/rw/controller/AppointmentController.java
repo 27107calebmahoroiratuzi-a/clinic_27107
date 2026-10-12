@@ -41,6 +41,10 @@ public class AppointmentController {
         if (returnedMessage.equals(AppointmentService.DOCTOR_ALREADY_BOOKED)) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
         }
+                if (returnedMessage.equals(AppointmentService.DATE_IN_PAST)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
+        }
+
         if (returnedMessage.startsWith("Error:")) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
         }
@@ -139,4 +143,40 @@ public class AppointmentController {
         }
         return new ResponseEntity<>(appointmentService.cancelDoctorDay(doctorId, day), HttpStatus.OK);
     }
+
+    // B2
+    @PatchMapping(value = "/{id}/status", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> changeStatus(@PathVariable UUID id, @RequestParam AppointmentStatus status) {
+        String returnedMessage = appointmentService.changeStatus(id, status);
+        if (returnedMessage.equals(AppointmentService.APPOINTMENT_NOT_FOUND)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+        }
+        if (returnedMessage.startsWith("Cannot change status")) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
+        }
+        return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+    }
+
+    // B3
+    @PatchMapping(value = "/{id}/reschedule", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> rescheduleAppointment(@PathVariable UUID id, @RequestParam String newDate) {
+        LocalDate date;
+        try {
+            date = LocalDate.parse(newDate);
+        } catch (DateTimeParseException e) {
+            return new ResponseEntity<>("Error: date must be in the format yyyy-MM-dd", HttpStatus.BAD_REQUEST);
+        }
+        String returnedMessage = appointmentService.rescheduleAppointment(id, date);
+        if (returnedMessage.equals(AppointmentService.APPOINTMENT_NOT_FOUND)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+        }
+        if (returnedMessage.equals(AppointmentService.DOCTOR_ALREADY_BOOKED)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
+        }
+        if (!returnedMessage.equals(AppointmentService.RESCHEDULED)) {
+            return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
+        }
+        return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+    }
+
 }
