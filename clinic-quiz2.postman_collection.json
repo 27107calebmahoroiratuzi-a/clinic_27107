@@ -1,0 +1,2151 @@
+{
+	"info": {
+		"_postman_id": "43cae4e2-dee1-4698-a9b6-4d180b1e5824",
+		"name": "Clinic Quiz 2",
+		"description": "Quiz 2'.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "58379862",
+		"_collection_link": "https://keitakhaleb-6580239.postman.co/workspace/Keita-Khaleb's-Workspace~d56fa5b9-033d-4efc-8eb3-307d9e6ef9a8/collection/58379862-43cae4e2-dee1-4698-a9b6-4d180b1e5824?action=share&source=collection_link&creator=58379862"
+	},
+	"item": [
+		{
+			"name": "Part A - Doctors & offices",
+			"item": [
+				{
+					"name": "A1 add Neurology to Mukamana -> 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Specialization added to the doctor\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/8e05d578-85c8-40b1-98f4-d5ee518ef21e/specializations/2cbcf6d7-fa52-4594-9c3f-e5bb5aeb0d18",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"8e05d578-85c8-40b1-98f4-d5ee518ef21e",
+								"specializations",
+								"2cbcf6d7-fa52-4594-9c3f-e5bb5aeb0d18"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A1 add again -> 409",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 409\", () => pm.response.to.have.status(409));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The doctor already has that specialization\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/8e05d578-85c8-40b1-98f4-d5ee518ef21e/specializations/2cbcf6d7-fa52-4594-9c3f-e5bb5aeb0d18",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"8e05d578-85c8-40b1-98f4-d5ee518ef21e",
+								"specializations",
+								"2cbcf6d7-fa52-4594-9c3f-e5bb5aeb0d18"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A1 unknown doctor -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The doctor with that id does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/00000000-0000-0000-0000-000000000000/specializations/2cbcf6d7-fa52-4594-9c3f-e5bb5aeb0d18",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"00000000-0000-0000-0000-000000000000",
+								"specializations",
+								"2cbcf6d7-fa52-4594-9c3f-e5bb5aeb0d18"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A1 unknown specialization -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"That specialization does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/8e05d578-85c8-40b1-98f4-d5ee518ef21e/specializations/00000000-0000-0000-0000-000000000000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"8e05d578-85c8-40b1-98f4-d5ee518ef21e",
+								"specializations",
+								"00000000-0000-0000-0000-000000000000"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A2 remove Neurology from Mukamana -> 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Specialization removed from the doctor\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/8e05d578-85c8-40b1-98f4-d5ee518ef21e/specializations/2cbcf6d7-fa52-4594-9c3f-e5bb5aeb0d18",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"8e05d578-85c8-40b1-98f4-d5ee518ef21e",
+								"specializations",
+								"2cbcf6d7-fa52-4594-9c3f-e5bb5aeb0d18"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A2 remove again -> 409",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 409\", () => pm.response.to.have.status(409));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The doctor does not have that specialization\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/8e05d578-85c8-40b1-98f4-d5ee518ef21e/specializations/2cbcf6d7-fa52-4594-9c3f-e5bb5aeb0d18",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"8e05d578-85c8-40b1-98f4-d5ee518ef21e",
+								"specializations",
+								"2cbcf6d7-fa52-4594-9c3f-e5bb5aeb0d18"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A3 free offices -> only 104",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"only office 104 is free\", () => {",
+									"    const nums = pm.response.json().map(o => o.officeNumber);",
+									"    pm.expect(nums).to.eql([104]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/offices/free",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"offices",
+								"free"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A4 move Niyonzima to 104 -> 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Office changed successfully\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/b5049247-b6cc-4826-ab36-754c98df578b/office?officeNumber=104",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"b5049247-b6cc-4826-ab36-754c98df578b",
+								"office"
+							],
+							"query": [
+								{
+									"key": "officeNumber",
+									"value": "104"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A3 free offices -> now only 103",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"only office 103 is free\", () => pm.expect(pm.response.json().map(o => o.officeNumber)).to.eql([103]));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/offices/free",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"offices",
+								"free"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A4 Mukamana to 101 (Habimana's) -> 409",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 409\", () => pm.response.to.have.status(409));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"That office is taken by other doctor\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/8e05d578-85c8-40b1-98f4-d5ee518ef21e/office?officeNumber=101",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"8e05d578-85c8-40b1-98f4-d5ee518ef21e",
+								"office"
+							],
+							"query": [
+								{
+									"key": "officeNumber",
+									"value": "101"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A4 office 999 -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The office with that office number does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/8e05d578-85c8-40b1-98f4-d5ee518ef21e/office?officeNumber=999",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"8e05d578-85c8-40b1-98f4-d5ee518ef21e",
+								"office"
+							],
+							"query": [
+								{
+									"key": "officeNumber",
+									"value": "999"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A4 unknown doctor -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The doctor with that id does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/00000000-0000-0000-0000-000000000000/office?officeNumber=103",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"00000000-0000-0000-0000-000000000000",
+								"office"
+							],
+							"query": [
+								{
+									"key": "officeNumber",
+									"value": "103"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "A4 move Niyonzima back to 103 -> 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Office changed successfully\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/b5049247-b6cc-4826-ab36-754c98df578b/office?officeNumber=103",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"b5049247-b6cc-4826-ab36-754c98df578b",
+								"office"
+							],
+							"query": [
+								{
+									"key": "officeNumber",
+									"value": "103"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Part B - Appointment rules",
+			"item": [
+				{
+					"name": "B1 past date -> 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Appointment date cannot be in the past\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"appointmentDate\": \"2026-01-05\",\n  \"reason\": \"past\",\n  \"patient\": {\n    \"id\": \"100996ae-5e9d-4493-a78e-b8e1b738d0e7\"\n  },\n  \"doctor\": {\n    \"id\": \"8e05d578-85c8-40b1-98f4-d5ee518ef21e\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/save",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B1 body says COMPLETED -> saved anyway (201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"appointmentDate\": \"2026-11-02\",\n  \"reason\": \"#10 B1 status test\",\n  \"status\": \"COMPLETED\",\n  \"patient\": {\n    \"id\": \"100996ae-5e9d-4493-a78e-b8e1b738d0e7\"\n  },\n  \"doctor\": {\n    \"id\": \"8e05d578-85c8-40b1-98f4-d5ee518ef21e\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/save",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B1 check #10 started as SCHEDULED",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.response.json().forEach(a => {",
+									"    const m = /^#(\\d+) /.exec(a.reason || '');",
+									"});",
+									"",
+									"pm.test(\"#10 is SCHEDULED\", () => {",
+									"    const a = pm.response.json().find(x => x.reason.startsWith('#10 '));",
+									"    pm.expect(a.status).to.eql('SCHEDULED');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B2 #2 SCHEDULED -> COMPLETED -> 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Cannot change status from SCHEDULED to COMPLETED\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/9e76f7eb-7c39-4239-ab69-21904aaaaa1b/status?status=COMPLETED",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"9e76f7eb-7c39-4239-ab69-21904aaaaa1b",
+								"status"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "COMPLETED"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B2 #4 COMPLETED -> SCHEDULED -> 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Cannot change status from COMPLETED to SCHEDULED\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/ac16761f-95f3-49f1-980e-8f12fb258c25/status?status=SCHEDULED",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"ac16761f-95f3-49f1-980e-8f12fb258c25",
+								"status"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "SCHEDULED"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B2 #1 CANCELLED -> CONFIRMED -> 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Cannot change status from CANCELLED to CONFIRMED\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/a5e15b8c-1334-4e7f-b947-025243778ae2/status?status=CONFIRMED",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"a5e15b8c-1334-4e7f-b947-025243778ae2",
+								"status"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "CONFIRMED"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B2 #5 CONFIRMED -> SCHEDULED -> 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Cannot change status from CONFIRMED to SCHEDULED\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/1776fd4b-073d-414f-a10b-ad67aac806cc/status?status=SCHEDULED",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"1776fd4b-073d-414f-a10b-ad67aac806cc",
+								"status"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "SCHEDULED"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B2 unknown id -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The appointment with that id does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/00000000-0000-0000-0000-000000000000/status?status=CONFIRMED",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"00000000-0000-0000-0000-000000000000",
+								"status"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "CONFIRMED"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B2 #6 SCHEDULED -> CONFIRMED -> 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Appointment status updated successfully\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/b5e27056-d281-4a4a-8515-d3725375086a/status?status=CONFIRMED",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"b5e27056-d281-4a4a-8515-d3725375086a",
+								"status"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "CONFIRMED"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B2 general PUT tries status CANCELLED on #6",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"CANCELLED\",\n  \"reason\": \"#6 Acne (updated)\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/update/b5e27056-d281-4a4a-8515-d3725375086a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"update",
+								"b5e27056-d281-4a4a-8515-d3725375086a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B2 check #6 is still CONFIRMED",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"PUT did not change the status\", () => pm.expect(pm.response.json().status).to.eql('CONFIRMED'));",
+									"pm.test(\"PUT still changed the reason\", () => pm.expect(pm.response.json().reason).to.eql('#6 Acne (updated)'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/b5e27056-d281-4a4a-8515-d3725375086a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"b5e27056-d281-4a4a-8515-d3725375086a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B3 unknown id -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The appointment with that id does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/00000000-0000-0000-0000-000000000000/reschedule?newDate=2026-11-10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"00000000-0000-0000-0000-000000000000",
+								"reschedule"
+							],
+							"query": [
+								{
+									"key": "newDate",
+									"value": "2026-11-10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B3 #4 COMPLETED -> 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"A COMPLETED appointment cannot be rescheduled\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/ac16761f-95f3-49f1-980e-8f12fb258c25/reschedule?newDate=2026-11-10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"ac16761f-95f3-49f1-980e-8f12fb258c25",
+								"reschedule"
+							],
+							"query": [
+								{
+									"key": "newDate",
+									"value": "2026-11-10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B3 #1 CANCELLED -> 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"A CANCELLED appointment cannot be rescheduled\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/a5e15b8c-1334-4e7f-b947-025243778ae2/reschedule?newDate=2026-11-10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"a5e15b8c-1334-4e7f-b947-025243778ae2",
+								"reschedule"
+							],
+							"query": [
+								{
+									"key": "newDate",
+									"value": "2026-11-10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B3 #8 to a past date -> 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Appointment date cannot be in the past\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/bbec7570-a80c-4729-a6af-a6bbc9871f61/reschedule?newDate=2026-01-05",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"bbec7570-a80c-4729-a6af-a6bbc9871f61",
+								"reschedule"
+							],
+							"query": [
+								{
+									"key": "newDate",
+									"value": "2026-01-05"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B3 #8 to 2026-10-26 (Niyonzima has #9) -> 409",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 409\", () => pm.response.to.have.status(409));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Doctor is already booked on that date\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/bbec7570-a80c-4729-a6af-a6bbc9871f61/reschedule?newDate=2026-10-26",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"bbec7570-a80c-4729-a6af-a6bbc9871f61",
+								"reschedule"
+							],
+							"query": [
+								{
+									"key": "newDate",
+									"value": "2026-10-26"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B3 #8 to 2026-10-24 (only a CANCELLED one there) -> 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Appointment rescheduled successfully\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/bbec7570-a80c-4729-a6af-a6bbc9871f61/reschedule?newDate=2026-10-24",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"bbec7570-a80c-4729-a6af-a6bbc9871f61",
+								"reschedule"
+							],
+							"query": [
+								{
+									"key": "newDate",
+									"value": "2026-10-24"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B3 #6 CONFIRMED -> 2026-11-03 -> 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Appointment rescheduled successfully\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/b5e27056-d281-4a4a-8515-d3725375086a/reschedule?newDate=2026-11-03",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"b5e27056-d281-4a4a-8515-d3725375086a",
+								"reschedule"
+							],
+							"query": [
+								{
+									"key": "newDate",
+									"value": "2026-11-03"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "B3 check #6 new date and back to SCHEDULED",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"date moved\", () => pm.expect(String(pm.response.json().appointmentDate)).to.include('2026-11-03'));",
+									"pm.test(\"status back to SCHEDULED\", () => pm.expect(pm.response.json().status).to.eql('SCHEDULED'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/b5e27056-d281-4a4a-8515-d3725375086a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"b5e27056-d281-4a4a-8515-d3725375086a"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Part C - Prescriptions",
+			"item": [
+				{
+					"name": "C1 #4 (COMPLETED) Amoxicillin -> 201",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Prescription saved successfully\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"medicineName\": \"Amoxicillin\",\n  \"dosage\": \"1 tablet, 3 times a day\",\n  \"durationDays\": 7\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/save?appointmentId=ac16761f-95f3-49f1-980e-8f12fb258c25",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"save"
+							],
+							"query": [
+								{
+									"key": "appointmentId",
+									"value": "ac16761f-95f3-49f1-980e-8f12fb258c25"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C1 #4 Ibuprofen -> 201",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Prescription saved successfully\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"medicineName\": \"Ibuprofen\",\n  \"dosage\": \"1 tablet when needed\",\n  \"durationDays\": 5\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/save?appointmentId=ac16761f-95f3-49f1-980e-8f12fb258c25",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"save"
+							],
+							"query": [
+								{
+									"key": "appointmentId",
+									"value": "ac16761f-95f3-49f1-980e-8f12fb258c25"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C1 #3 (Grace, COMPLETED) Paracetamol -> 201",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Prescription saved successfully\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"medicineName\": \"Paracetamol\",\n  \"dosage\": \"1 tablet, 2 times a day\",\n  \"durationDays\": 3\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/save?appointmentId=02938e0c-92fa-45b3-8500-c4d050e5b201",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"save"
+							],
+							"query": [
+								{
+									"key": "appointmentId",
+									"value": "02938e0c-92fa-45b3-8500-c4d050e5b201"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C1 #2 (SCHEDULED) -> 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Prescriptions are only for COMPLETED appointments\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"medicineName\": \"Amoxicillin\",\n  \"dosage\": \"1 tablet, 3 times a day\",\n  \"durationDays\": 7\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/save?appointmentId=9e76f7eb-7c39-4239-ab69-21904aaaaa1b",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"save"
+							],
+							"query": [
+								{
+									"key": "appointmentId",
+									"value": "9e76f7eb-7c39-4239-ab69-21904aaaaa1b"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C1 unknown appointment -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The appointment with that id does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"medicineName\": \"Amoxicillin\",\n  \"dosage\": \"1 tablet, 3 times a day\",\n  \"durationDays\": 7\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/save?appointmentId=00000000-0000-0000-0000-000000000000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"save"
+							],
+							"query": [
+								{
+									"key": "appointmentId",
+									"value": "00000000-0000-0000-0000-000000000000"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C2 prescriptions of #4 -> 2 (saves amoxicillinId)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"const list = pm.response.json();",
+									"pm.test(\"2 prescriptions\", () => pm.expect(list.length).to.eql(2));",
+									"pm.test(\"issuedDate set by the service\", () => list.forEach(p => pm.expect(p.issuedDate).to.be.ok));",
+									"const amox = list.find(p => p.medicineName === 'Amoxicillin');"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/appointment/ac16761f-95f3-49f1-980e-8f12fb258c25",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"appointment",
+								"ac16761f-95f3-49f1-980e-8f12fb258c25"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C2 #2 has none -> []",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"empty list\", () => pm.expect(pm.response.json()).to.eql([]));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/appointment/9e76f7eb-7c39-4239-ab69-21904aaaaa1b",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"appointment",
+								"9e76f7eb-7c39-4239-ab69-21904aaaaa1b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C2 unknown appointment -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The appointment with that id does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/appointment/00000000-0000-0000-0000-000000000000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"appointment",
+								"00000000-0000-0000-0000-000000000000"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C3 Diane's history -> 2, newest first",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"const list = pm.response.json();",
+									"pm.test(\"2 prescriptions (Grace's not included)\", () => pm.expect(list.length).to.eql(2));",
+									"pm.test(\"newest issuedDate first\", () => {",
+									"    for (let i = 1; i < list.length; i++) pm.expect(list[i - 1].issuedDate >= list[i].issuedDate).to.be.true;",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/patient/RW-1995-0001",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"patient",
+								"RW-1995-0001"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C3 unknown ssNumber -> []",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"empty list\", () => pm.expect(pm.response.json()).to.eql([]));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/patient/RW-0000-0000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"patient",
+								"RW-0000-0000"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C4 update Amoxicillin -> 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Prescription updated successfully\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"medicineName\": \"Amoxicillin 500mg\",\n  \"dosage\": \"2 tablets, 2 times a day\",\n  \"durationDays\": 10\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/update/639b9afd-8003-42e9-aad2-e23326a930aa",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"update",
+								"639b9afd-8003-42e9-aad2-e23326a930aa"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C4 check the update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"const p = pm.response.json().find(x => x.id === '639b9afd-8003-42e9-aad2-e23326a930aa');",
+									"pm.test(\"fields changed\", () => {",
+									"    pm.expect(p.medicineName).to.eql('Amoxicillin 500mg');",
+									"    pm.expect(p.dosage).to.eql('2 tablets, 2 times a day');",
+									"    pm.expect(p.durationDays).to.eql(10);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/appointment/ac16761f-95f3-49f1-980e-8f12fb258c25",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"appointment",
+								"ac16761f-95f3-49f1-980e-8f12fb258c25"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C4 update unknown -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The prescription with that id does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dosage\": \"x\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/update/00000000-0000-0000-0000-000000000000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"update",
+								"00000000-0000-0000-0000-000000000000"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C4 delete appointment #3 (has prescription) -> 409",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 409\", () => pm.response.to.have.status(409));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"That appointment has prescriptions, delete them first\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/appointments/delete/02938e0c-92fa-45b3-8500-c4d050e5b201",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"appointments",
+								"delete",
+								"02938e0c-92fa-45b3-8500-c4d050e5b201"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C4 delete Amoxicillin -> 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"Prescription deleted successfully\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/delete/639b9afd-8003-42e9-aad2-e23326a930aa",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"delete",
+								"639b9afd-8003-42e9-aad2-e23326a930aa"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C4 delete it again -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The prescription with that id does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/prescriptions/delete/639b9afd-8003-42e9-aad2-e23326a930aa",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"prescriptions",
+								"delete",
+								"639b9afd-8003-42e9-aad2-e23326a930aa"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Part D - Agenda & upcoming",
+			"item": [
+				{
+					"name": "D1 Habimana on 2026-10-20 -> only #2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"const list = pm.response.json();",
+									"pm.test(\"1 appointment (cancelled #1 left out)\", () => pm.expect(list.length).to.eql(1));",
+									"pm.test(\"it is #2\", () => pm.expect(list[0].reason).to.match(/^#2 /));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/befd48a7-152e-4c97-b99e-a8e2d29c674d/agenda?date=2026-10-20",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"befd48a7-152e-4c97-b99e-a8e2d29c674d",
+								"agenda"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "2026-10-20"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "D1 Habimana on a free day -> []",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"empty list\", () => pm.expect(pm.response.json()).to.eql([]));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/befd48a7-152e-4c97-b99e-a8e2d29c674d/agenda?date=2026-12-01",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"befd48a7-152e-4c97-b99e-a8e2d29c674d",
+								"agenda"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "2026-12-01"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "D1 unknown doctor -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"The doctor with that id does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/doctors/00000000-0000-0000-0000-000000000000/agenda?date=2026-10-20",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"doctors",
+								"00000000-0000-0000-0000-000000000000",
+								"agenda"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "2026-10-20"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "D2 Diane upcoming -> #2 then #5",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+									"const list = pm.response.json();",
+									"pm.test(\"#2 (SCHEDULED) then #5 (CONFIRMED); #4 COMPLETED and #7 CANCELLED left out\", () => {",
+									"    pm.expect(list.map(a => a.reason.split(' ')[0])).to.eql(['#2', '#5']);",
+									"});",
+									"pm.test(\"only SCHEDULED or CONFIRMED\", () => list.forEach(a => pm.expect(['SCHEDULED', 'CONFIRMED']).to.include(a.status)));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/patients/RW-1995-0001/upcoming",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"patients",
+								"RW-1995-0001",
+								"upcoming"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "D2 unknown ssNumber -> 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+									"pm.test(\"message\", () => pm.expect(pm.response.text()).to.eql(\"That patient with that ssnumber does not exist\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/patients/RW-0000-0000/upcoming",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"patients",
+								"RW-0000-0000",
+								"upcoming"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
