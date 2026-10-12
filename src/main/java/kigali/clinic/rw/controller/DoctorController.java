@@ -1,5 +1,8 @@
 package kigali.clinic.rw.controller;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -20,6 +23,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import kigali.clinic.rw.domain.Doctor;
+import kigali.clinic.rw.domain.Appointment;
+
 import kigali.clinic.rw.domain.Specialization;
 import kigali.clinic.rw.service.DoctorService;
 
@@ -138,5 +143,22 @@ public class DoctorController {
         }
         return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
     }
+
+    // D1
+    @GetMapping(value = "/{doctorId}/agenda", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getAgenda(@PathVariable UUID doctorId, @RequestParam String date) {
+        LocalDate day;
+        try {
+            day = LocalDate.parse(date);
+        } catch (DateTimeParseException e) {
+            return new ResponseEntity<>("Error: date must be in the format yyyy-MM-dd", HttpStatus.BAD_REQUEST);
+        }
+        List<Appointment> agenda = doctorService.getAgenda(doctorId, day);
+        if (agenda == null) {
+            return new ResponseEntity<>("The doctor with that id does not exist", HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(agenda, HttpStatus.OK);
+    }
+
 
 }
